@@ -61,12 +61,10 @@ function RiseText({ text }) {
 export default function Services() {
     const [active, setActive] = useState(0)
     const [inView, setInView] = useState(false)
-    const [cursorVisible, setCursorVisible] = useState(false)
     const [headingIn, setHeadingIn] = useState(false)
     const headingRef = useRef(null)
     const sectionRef = useRef(null)
     const panelRef = useRef(null)
-    const cursorRef = useRef(null)
     const tabRefs = useRef([])
     const videoRefs = useRef([])
     const activeRef = useRef(0)
@@ -304,11 +302,6 @@ export default function Services() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
-    const moveCursor = (event) => {
-        if (event.pointerType === "touch" || !cursorRef.current) return
-        cursorRef.current.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`
-    }
-
     const onTabKeyDown = (event, index) => {
         const last = services.length - 1
         let next = null
@@ -370,17 +363,7 @@ export default function Services() {
                     </div>
                 </div>
 
-                <div
-                    className="svc-media"
-                    onPointerEnter={(event) => {
-                        if (event.pointerType !== "touch") {
-                            moveCursor(event)
-                            setCursorVisible(true)
-                        }
-                    }}
-                    onPointerMove={moveCursor}
-                    onPointerLeave={() => setCursorVisible(false)}
-                >
+                <div className="svc-media">
                     {services.map((service, index) => (
                         <video
                             className={`svc-video${index === active ? " is-active" : ""}`}
@@ -395,10 +378,6 @@ export default function Services() {
                         />
                     ))}
                 </div>
-            </div>
-
-            <div className="svc-cursor" ref={cursorRef} data-visible={cursorVisible} aria-hidden="true">
-                Scroll
             </div>
         </section>
     )

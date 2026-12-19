@@ -1,7 +1,7 @@
 /* ==========================================
    ABOUT + SERVICES PAGE
    Every class starts with "abs-" so it can't clash with other files.
-   Fonts and colours come from index.css (Montserrat + Nunito, --panel-* blues),
+   Fonts and colours come from index.css (Syne + Nunito, --panel-* blues),
    so this page looks like the homepage. Nothing here uses another hue.
    ========================================== */
 
@@ -13,7 +13,7 @@
   background-color: var(--color-primary-50);
 }
 
-/* Same heading voice as the homepage: Montserrat, tight tracking. */
+/* Same heading voice as the homepage: Syne, tight tracking. */
 .abs h1,
 .abs h2 {
   font-family: var(--font-heading);

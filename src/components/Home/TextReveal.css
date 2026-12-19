@@ -1,0 +1,60 @@
+.jutem-reveal {
+  display: grid;
+  min-height: 0;
+  align-content: center;
+  padding: 6rem clamp(1.25rem, 4vw, 4rem) 5rem;
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+  overflow: hidden;
+}
+
+.jutem-reveal__text {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 4.2vw, 4.5rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  visibility: hidden;
+  text-wrap: pretty;
+}
+
+.jutem-reveal__text strong {
+  color: var(--color-primary-900);
+  font-weight: var(--font-weight-semibold);
+}
+
+.jutem-reveal__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.jutem-reveal__word {
+  display: inline-block;
+  transform: translateZ(0);
+}
+
+@media (max-width: 767px) {
+  .jutem-reveal {
+    padding: 4rem 1.25rem 3rem;
+  }
+
+  .jutem-reveal__text {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jutem-reveal__text {
+    visibility: visible;
+  }
+
+  .jutem-reveal__word {
+    transform: none !important;
+    will-change: auto;
+  }
+}

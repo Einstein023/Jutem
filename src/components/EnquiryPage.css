@@ -47,7 +47,7 @@ body:has(.contact) .menu-toggle:not(.is-open) .menu-toggle-bar {
 }
 
 .contact-headline {
-  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-family: var(--font-heading, 'Syne', sans-serif);
   font-size: clamp(2.35rem, 5vw, 3.85rem);
   font-weight: var(--font-weight-semibold);
   letter-spacing: -0.06em;
@@ -285,7 +285,7 @@ body:has(.contact) .menu-toggle:not(.is-open) .menu-toggle-bar {
 }
 
 .contact-success-heading {
-  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-family: var(--font-heading, 'Syne', sans-serif);
   font-size: clamp(1.6rem, 3vw, 2.25rem);
   font-weight: var(--font-weight-semibold, 600);
   letter-spacing: -0.04em;

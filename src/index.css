@@ -1,5 +1,5 @@
 /* Fonts are preconnected and loaded asynchronously in index.html for high Core Web Vitals score */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Nunito:wght@400;600;700&family=Abril-Fatface&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Nunito:wght@400;600;700&family=Abril-Fatface&display=swap');
 
 @import "tailwindcss";
 
@@ -12,7 +12,7 @@
   padding: 0.75rem 1.25rem;
   background-color: var(--color-primary-500, #2b558c);
   color: #ffffff;
-  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-family: var(--font-heading, 'Syne', sans-serif);
   font-weight: 700;
   text-decoration: none;
   border-radius: 0.5rem;
@@ -39,7 +39,7 @@ html {
   /* ==========================================
      TYPOGRAPHY SYSTEM
      ========================================== */
-  --font-heading: 'Montserrat', sans-serif;
+  --font-heading: 'Syne', sans-serif;
   --font-body: 'Nunito', sans-serif;
 
   /* Font Weights */

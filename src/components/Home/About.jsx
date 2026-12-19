@@ -1,66 +1,15 @@
 import { useLayoutEffect, useRef } from "react"
 import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import "./About.css"
-
-gsap.registerPlugin(ScrollTrigger)
-ScrollTrigger.config({ ignoreMobileResize: true })
-
-const statementText =
-  "At Jutem, we believe building should be clear, predictable, and dependable — eliminating friction and guesswork from contract to completion to deliver enduring spaces."
+import TextReveal from "./TextReveal"
 
 export default function About() {
   const sectionRef = useRef(null)
-  const pinStageRef = useRef(null)
-  const cardBoxRef = useRef(null)
-  const wordsRef = useRef([])
   const lowerRef = useRef(null)
 
   useLayoutEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    const isMobile = window.matchMedia("(max-width: 767px)").matches
-    const words = wordsRef.current.filter(Boolean)
-
     const ctx = gsap.context(() => {
-      if (!prefersReducedMotion && words.length) {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: pinStageRef.current,
-            start: "top top",
-            end: isMobile ? "+=110%" : "+=160%",
-            pin: true,
-            scrub: isMobile ? 0.25 : 0.5,
-            invalidateOnRefresh: true,
-          },
-        })
-
-        // Animate transform (scale) only — no border-radius tweening during scroll
-        tl.fromTo(
-          cardBoxRef.current,
-          { scale: isMobile ? 1.02 : 1.04 },
-          {
-            scale: isMobile ? 0.97 : 0.92,
-            ease: "none",
-            duration: 0.45,
-          },
-          0
-        )
-
-        tl.fromTo(
-          words,
-          { opacity: 0.2 },
-          {
-            opacity: 1,
-            ease: "none",
-            stagger: isMobile ? 0.02 : 0.04,
-            duration: 0.75,
-          },
-          0
-        )
-      } else if (words.length) {
-        gsap.set(words, { opacity: 1 })
-      }
-
       if (lowerRef.current && !prefersReducedMotion) {
         const lowerElements = lowerRef.current.querySelectorAll(
           ".jutem-about__tag, .jutem-about__lower-heading, .jutem-about__subcopy"
@@ -88,31 +37,12 @@ export default function About() {
     return () => ctx.revert()
   }, [])
 
-  const words = statementText.split(" ")
-
   return (
     <section className="jutem-about" ref={sectionRef} aria-label="About Jutem Construction">
-      <div className="jutem-about__stage" ref={pinStageRef}>
-        <div className="jutem-about__card" ref={cardBoxRef}>
-          <div className="jutem-about__card-inner">
-            <p className="jutem-about__manifesto">
-              {words.map((word, index) => (
-                <span key={`${word}-${index}`} className="jutem-about__word-wrap">
-                  <span
-                    className="jutem-about__word"
-                    ref={(el) => {
-                      wordsRef.current[index] = el
-                    }}
-                  >
-                    {word}
-                  </span>
-                  {index < words.length - 1 ? " " : ""}
-                </span>
-              ))}
-            </p>
-          </div>
-        </div>
-      </div>
+      <TextReveal>
+        At Jutem, building should be clear, predictable, and dependable. We remove friction and guesswork
+        to deliver <strong>enduring spaces</strong> from contract to completion.
+      </TextReveal>
 
       <div className="jutem-about__lower" ref={lowerRef}>
         <div className="jutem-about__lower-grid">
