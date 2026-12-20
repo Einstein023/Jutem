@@ -52,7 +52,7 @@
 }
 
 .editorial-marquee__text {
-  font-family: var(--font-heading);
+  font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: clamp(3rem, 7vw, 6.5rem);
   font-weight: var(--font-weight-extrabold, 800);
   letter-spacing: -0.02em;

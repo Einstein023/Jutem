@@ -1,18 +1,18 @@
 import "./footer.css"
+import Button from "../Button"
 
-/* ==========================================================================
-   FOOTER (home page)
-
-   Dark blue, same family as the rest of the site. Links go to the real pages.
-   PLACEHOLDER: no phone number or office address is listed yet. When you have them,
-   add them in the "Visit / call" column below, the layout will take them.
-   ========================================================================== */
-
-const links = [
+const pages = [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/#services" },
-    { label: "Contact", href: "/contact" },
+    { label: "FAQs", href: "/#faq" },
+]
+
+const services = [
+    "Building Construction",
+    "Interior Finishing",
+    "Maintenance & Renovation",
+    "General Civil Works",
 ]
 
 export default function Footer() {
@@ -22,39 +22,52 @@ export default function Footer() {
         <footer className="foot">
             <div className="foot-inner">
                 <div className="foot-top">
-                    <p className="foot-statement">
-                        Solid foundations.<br />Straightforward service.
-                    </p>
+                    <div className="foot-intro">
+                        <p className="foot-statement">
+                            Solid foundations.<br />Straightforward service.
+                        </p>
+                    </div>
 
                     <div className="foot-columns">
-                        <nav aria-label="Footer">
-                            <h2>Pages</h2>
+                        <nav aria-label="Explore">
+                            <h2>Explore</h2>
                             <ul>
-                                {links.map((link) => (
-                                    <li key={link.label}><a href={link.href}>{link.label}</a></li>
+                                {pages.map((page) => (
+                                    <li key={page.label}><a href={page.href}>{page.label}</a></li>
                                 ))}
                             </ul>
                         </nav>
 
                         <div>
-                            <h2>Let's talk</h2>
-                            <a className="foot-button" href="/contact">
-                                Make an enquiry
-                                <div className="foot-btn-arrow-wrapper" aria-hidden="true">
-                                    <div className="foot-btn-arrow" />
-                                </div>
-                            </a>
+                            <h2>Our services</h2>
+                            <ul>
+                                {services.map((service) => <li key={service}>{service}</li>)}
+                            </ul>
+                        </div>
+
+                        <div className="foot-contact">
+                            <h2>Get in touch</h2>
+                            <p>Have a project in mind? Let's discuss the next steps.</p>
+                            <Button href="/contact" />
                         </div>
                     </div>
                 </div>
 
-                <div className="foot-bottom">
-                <a className="foot-brand" href="/" aria-label="Jutem home">
-                        <img src="/logo.svg" alt="JUTEM Global Resources Logo" width="25" height="25" />
-                        <span>Jutem</span>
+                <div className="foot-mark-row">
+                    <a className="foot-mark" href="/" aria-label="Jutem home">
+                        <img src="/68.svg" alt="" width="2492" height="471" />
                     </a>
+                </div>
+
+                <div className="foot-bottom">
                     <p>© {year} Jutem Global Resources. All rights reserved.</p>
-                    <a className="foot-top-link" href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }) }}>
+                    <a className="foot-top-link" href="#top" onClick={(event) => {
+                        event.preventDefault()
+                        window.scrollTo({
+                            top: 0,
+                            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                        })
+                    }}>
                         Back to top
                     </a>
                 </div>

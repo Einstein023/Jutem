@@ -1,219 +1,188 @@
-/* ==========================================
-   FOOTER
-   Deep blue from the --panel-* tokens in index.css. Syne headings, Nunito body.
-   ========================================== */
-
 .foot {
-  background-color: var(--color-primary-300);
-  color: var(--panel-text);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  background: var(--color-primary-900);
 }
 
 .foot-inner {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1600px;
   margin-inline: auto;
-  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem) 1.5rem;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  border-radius: 1.25rem;
+  background: var(--color-primary-50);
+  color: var(--color-primary-900);
 }
 
 .foot-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: clamp(2rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.9fr) minmax(0, 1.5fr);
+  gap: clamp(3rem, 7vw, 7rem);
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
+.foot-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.foot-mark-row {
+  display: flex;
+  justify-content: center;
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.foot-mark {
+  display: block;
+  width: 100%;
+}
+
+.foot-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .foot-statement {
+  max-width: 13ch;
   margin: 0;
+  color: var(--color-primary-800);
   font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 3.5vw, 3.25rem);
+  font-size: clamp(2rem, 3.2vw, 3.5rem);
   font-weight: var(--font-weight-semibold);
-  line-height: 1.08;
-  letter-spacing: -0.05em;
-  color: var(--panel-text);
-  max-width: 20ch;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
 }
 
 .foot-columns {
-  display: flex;
-  gap: clamp(2rem, 4vw, 4rem);
-  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3.5rem);
 }
 
 .foot-columns h2 {
-  margin: 0 0 1rem;
+  margin: 0 0 1.25rem;
+  color: var(--color-primary-600);
   font-family: var(--font-heading);
   font-size: 0.75rem;
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--panel-text-dim);
 }
 
 .foot-columns ul {
+  display: grid;
+  gap: 0.8rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.foot-columns li + li {
-  margin-top: 0.55rem;
-}
-
-.foot-columns nav a {
-  font-size: 0.9375rem;
-  color: var(--panel-text);
-  text-decoration: none;
-  transition: color 0.25s ease;
-}
-
-.foot-columns nav a:hover,
-.foot-columns nav a:focus-visible {
-  color: var(--color-primary-900);
-}
-
-/* ── "Make an enquiry" button (same animated arrow as the rest of the site) ── */
-.foot-button {
-  --foot-btn-primary: var(--color-primary-600, #224470);
-  --foot-btn-hover:   var(--color-primary-700, #193355);
-  --foot-btn-text:    var(--color-primary-100, #d9e4f1);
-  --foot-btn-arrow-w: 10px;
-  --foot-btn-arrow-s: 2px;
-
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65em;
-  padding: 13px 26px;
-  border-radius: 999px;
-  corner-shape: squircle;
-  background-color: var(--foot-btn-primary);
-  color: var(--foot-btn-text);
+.foot-columns li,
+.foot-columns a,
+.foot-contact p {
+  color: var(--color-primary-800);
   font-family: var(--font-body);
-  font-size: 0.9rem;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.foot-columns a {
   text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.3s ease;
+  transition: color 200ms ease;
 }
 
-.foot-button .foot-btn-arrow-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.foot-columns a:hover,
+.foot-columns a:focus-visible {
+  color: var(--color-primary-500);
 }
 
-.foot-button .foot-btn-arrow {
-  margin-top: 1px;
-  width: var(--foot-btn-arrow-w);
-  background: transparent;
-  height: var(--foot-btn-arrow-s);
-  position: relative;
-  transition: background 0.2s ease;
-}
-
-.foot-button .foot-btn-arrow::before {
-  content: "";
-  box-sizing: border-box;
-  position: absolute;
-  border: solid var(--foot-btn-text);
-  border-width: 0 var(--foot-btn-arrow-s) var(--foot-btn-arrow-s) 0;
-  display: inline-block;
-  top: -3px;
-  right: 3px;
-  padding: 3px;
-  transform: rotate(-45deg);
-  transition: right 0.2s ease;
-}
-
-.foot-button:hover,
-.foot-button:focus-visible {
-  background-color: var(--foot-btn-hover);
-}
-
-.foot-button:hover .foot-btn-arrow,
-.foot-button:focus-visible .foot-btn-arrow {
-  background: var(--foot-btn-text);
-}
-
-.foot-button:hover .foot-btn-arrow::before,
-.foot-button:focus-visible .foot-btn-arrow::before {
-  right: 0;
+.foot-contact p {
+  max-width: 22ch;
+  margin: 0 0 1.25rem;
 }
 
 .foot a:focus-visible {
-  outline: 2px solid var(--color-primary-800);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 4px;
 }
 
 .foot-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgb(140 174 214 / 0.22);
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-primary-200);
+  color: var(--color-primary-700);
   font-family: var(--font-body);
   font-size: 0.8125rem;
-  color: var(--panel-text-dim);
 }
 
 .foot-bottom p {
   margin: 0;
 }
 
-.foot-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-heading);
-  font-weight: var(--font-weight-semibold);
-  font-size: 0.875rem;
-  text-decoration: none;
-  color: var(--panel-text);
-}
-
 .foot-top-link {
-  color: var(--panel-text-dim);
+  color: inherit;
   text-decoration: none;
-  transition: color 0.25s ease;
-  white-space: nowrap;
+  transition: color 200ms ease;
 }
 
 .foot-top-link:hover,
 .foot-top-link:focus-visible {
-  color: var(--panel-text);
+  color: var(--color-primary-500);
 }
 
-/* ── Tablet / mobile ──────────────────────────────────────────────────── */
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .foot-top {
-    flex-direction: column;
-    gap: 2rem;
+    grid-template-columns: 1fr;
+    gap: 3rem;
   }
 
-  .foot-statement {
-    font-size: clamp(1.5rem, 7vw, 2.25rem);
+  .foot-intro {
+    gap: 0;
   }
 
-  .foot-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+}
+
+@media (max-width: 700px) {
+  .foot-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .foot-contact {
+    grid-column: 1 / -1;
+  }
+
+  .foot-contact p {
+    max-width: 36ch;
   }
 }
 
 @media (max-width: 480px) {
+  .foot-inner {
+    padding: 2rem 1.25rem 1.25rem;
+    border-radius: 1rem;
+  }
+
   .foot-columns {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .foot-contact {
+    grid-column: auto;
+  }
+
+  .foot-bottom {
+    align-items: flex-start;
     flex-direction: column;
-    gap: 1.75rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .foot a,
-  .foot-button,
-  .foot-button .foot-btn-arrow,
-  .foot-button .foot-btn-arrow::before {
+  .foot a {
     transition: none;
   }
 }

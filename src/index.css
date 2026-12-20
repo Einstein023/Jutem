@@ -1,5 +1,5 @@
 /* Fonts are preconnected and loaded asynchronously in index.html for high Core Web Vitals score */
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Nunito:wght@400;600;700&family=Abril-Fatface&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Syne:wght@400..800&display=swap');
 
 @import "tailwindcss";
 
@@ -40,7 +40,7 @@ html {
      TYPOGRAPHY SYSTEM
      ========================================== */
   --font-heading: 'Syne', sans-serif;
-  --font-body: 'Nunito', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
 
   /* Font Weights */
   --font-weight-regular: 400;
@@ -606,14 +606,16 @@ button { cursor: pointer; }
 
 @media (max-width: 1023px) {
   .hero {
-    min-height: calc(100dvh - 5rem);
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
     padding-block: clamp(1.5rem, 5vh, 3rem);
     padding-top: calc(72px + clamp(1rem, 3vh, 1.5rem));
   }
 
   .hero-background {
-    inset: 0 0 auto;
-    height: 90svh;
+    inset: 0;
   }
 
   .hero-trail,

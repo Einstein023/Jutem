@@ -11,6 +11,7 @@
   flex-direction: column;
   min-height: 100svh;
   margin: 4rem 0 0;
+  background-color: var(--color-primary-100);
   padding-top: clamp(1.5rem, 4vh, 3rem);
   scroll-margin-top: 0;
 }
@@ -23,7 +24,7 @@
   font-weight: var(--font-weight-semibold);
   line-height: 1;
   letter-spacing: -0.06em;
-  text-align: right;
+  text-align: left;
 }
 
 .svc-sr {
@@ -99,7 +100,7 @@
 
 .svc-tab-number {
   display: block;
-  font-family: var(--font-heading);
+  font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: clamp(1.75rem, 3vw, 2.75rem);
   font-weight: var(--font-weight-extrabold, 800);
   letter-spacing: -0.06em;
