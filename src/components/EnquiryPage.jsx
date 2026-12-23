@@ -1,4 +1,5 @@
 import { useRef, useState } from "react"
+import posthog from "posthog-js"
 import Footer from "./Footer/Footer"
 import "./EnquiryPage.css"
 
@@ -45,6 +46,15 @@ export default function EnquiryPage() {
     const phone     = formData.get("phone")     || ""
     const email     = formData.get("email")     || ""
     const message   = formData.get("message")   || ""
+
+    posthog.capture("enquiry_submitted", {
+      has_phone: Boolean(phone),
+      message_length: String(message).length,
+    })
+    posthog.logger?.info("enquiry form submitted", {
+      has_phone: Boolean(phone),
+      message_length: String(message).length,
+    })
 
     const body = [
       `Name: ${firstName} ${lastName}`.trim(),
@@ -93,6 +103,7 @@ export default function EnquiryPage() {
                   href={`tel:${PHONE.replace(/\s+/g, "")}`}
                   className="contact-detail-link"
                   aria-label={`Call us at ${PHONE}`}
+                  onClick={() => posthog.capture("contact_link_clicked", { method: "phone", location: "contact_page" })}
                 >
                   {PHONE}
                 </a>
@@ -103,6 +114,7 @@ export default function EnquiryPage() {
                   href={`mailto:${EMAIL}`}
                   className="contact-detail-link"
                   aria-label={`Email us at ${EMAIL}`}
+                  onClick={() => posthog.capture("contact_link_clicked", { method: "email", location: "contact_page" })}
                 >
                   {EMAIL}
                 </a>

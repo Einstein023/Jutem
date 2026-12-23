@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import posthog from "posthog-js";
 import ImageTrail from "./ImageTrail";
 
 const slideshowImages = [
@@ -166,7 +167,11 @@ export default function Hero() {
                             We manage residential and commercial builds, renovations and interior finishing
                             from planning through handover.
                         </p>
-                        <a className="hero-cta" href="/contact">
+                        <a
+                            className="hero-cta"
+                            href="/contact"
+                            onClick={() => posthog.capture("contact_cta_clicked", { location: "hero", destination: "/contact" })}
+                        >
                             Let&apos;s Talk
                             <div className="hero-cta-arrow-wrapper" aria-hidden="true">
                                 <div className="hero-cta-arrow" />
