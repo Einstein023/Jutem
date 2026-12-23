@@ -138,6 +138,11 @@
   outline-offset: 4px;
 }
 
+.foot-privacy-button:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 4px;
+}
+
 .foot-bottom {
   display: flex;
   align-items: center;
@@ -160,8 +165,20 @@
   transition: color 200ms ease;
 }
 
+.foot-privacy-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  transition: color 200ms ease;
+}
+
 .foot-top-link:hover,
-.foot-top-link:focus-visible {
+.foot-top-link:focus-visible,
+.foot-privacy-button:hover,
+.foot-privacy-button:focus-visible {
   color: var(--color-primary-500);
 }
 
@@ -213,7 +230,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .foot a {
+  .foot a,
+  .foot-privacy-button {
     transition: none;
   }
 }

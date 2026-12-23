@@ -1,5 +1,6 @@
 import "./footer.css"
 import Button from "../Button"
+import { isPosthogConfigured, OPEN_PRIVACY_SETTINGS_EVENT } from "../../utils/posthog"
 
 const pages = [
     { label: "Home", href: "/" },
@@ -70,6 +71,15 @@ export default function Footer() {
                     }}>
                         Back to top
                     </a>
+                    {isPosthogConfigured() && (
+                        <button
+                            className="foot-privacy-button"
+                            type="button"
+                            onClick={() => window.dispatchEvent(new Event(OPEN_PRIVACY_SETTINGS_EVENT))}
+                        >
+                            Privacy settings
+                        </button>
+                    )}
                 </div>
             </div>
         </footer>

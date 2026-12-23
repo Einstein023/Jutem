@@ -7,7 +7,9 @@ import Nav from "./components/Home/Nav"
 import EnquiryPage from "./components/EnquiryPage"
 import NotFound from "./components/NotFound"
 import FloatingContact from "./components/FloatingContact"
+import PrivacyConsent from "./components/PrivacyConsent"
 import { normalizeURL, updatePageSEO } from "./utils/seo"
+import { capturePageview } from "./utils/posthog"
 
 function App() {
   const [path, setPath] = useState(() => {
@@ -64,6 +66,7 @@ function App() {
     // Normalizes duplicate URL patterns (/about/ -> /about, /index.html -> /)
     normalizeURL()
     updatePageSEO(path)
+    capturePageview()
 
     const handleLocationChange = () => {
       normalizeURL()
@@ -139,6 +142,7 @@ function App() {
         <NotFound />
       )}
       <FloatingContact />
+      <PrivacyConsent />
     </div>
   )
 }

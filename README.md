@@ -43,6 +43,17 @@ npm run dev
 
 Vite will print a local URL in the terminal, usually `http://localhost:5173/`.
 
+### PostHog analytics
+
+Create a PostHog project, copy `.env.example` to `.env.local`, then set the
+project key and the matching ingestion host. Use `https://us.i.posthog.com` for
+US Cloud or `https://eu.i.posthog.com` for EU Cloud. Set the same variables in
+your deployment environment before building the site.
+
+PostHog is loaded only after a visitor accepts analytics. The consent choice can
+be changed later from the footer's **Privacy settings** control. The integration
+captures page views only; autocapture and session recordings are disabled.
+
 To expose the app on the local network:
 
 ```bash
