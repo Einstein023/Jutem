@@ -328,6 +328,10 @@ button { cursor: pointer; }
     border-bottom-color: #747474;
   }
 
+  .site-header.is-menu-open .company-name {
+    color: var(--color-gray-50);
+  }
+
   .site-header.is-menu-open::before {
     position: absolute;
     z-index: -1;

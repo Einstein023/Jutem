@@ -16,9 +16,9 @@ export default function Nav() {
   }, [])
 
   const isLightPage = pathname === "/about" || pathname === "/contact"
-  const logoSrc = isLightPage
-    ? "/jutem-icon-mark-dark.svg"
-    : "/jutem-icon-mark-light.svg"
+  const logoSrc = menuOpen || !isLightPage
+    ? "/jutem-icon-mark-light.svg"
+    : "/jutem-icon-mark-dark.svg"
 
   useEffect(() => {
     if (!menuOpen) return undefined
