@@ -160,11 +160,11 @@ export default function Hero() {
                 <div className="hero-wrapper">
                     <div className="hero-content">
                         <h1>
-                            <RiseHeading text="Solid Foundations. Straightforward Service." />
+                            <RiseHeading text="Solid foundations. Straightforward service." />
                         </h1>
                         <p className="hero-content-p">
-                            We bring skilled teams together to handle residential and commercial construction
-                            across Nigeria - focusing on clean execution, solid materials, and zero guesswork from start to finish.
+                            We manage residential and commercial builds, renovations and interior finishing
+                            from planning through handover.
                         </p>
                         <a className="hero-cta" href="/contact">
                             Let&apos;s Talk

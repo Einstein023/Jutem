@@ -48,7 +48,7 @@ export default function About() {
         <div className="jutem-about__lower-grid">
           <div className="jutem-about__left-col">
             <span className="jutem-about__tag">Who We Are</span>
-            <h2 className="jutem-about__lower-heading">Solid Foundations. Straightforward Service.</h2>
+            <h2 className="jutem-about__lower-heading">A team accountable at every stage.</h2>
           </div>
 
           <div className="jutem-about__right-col">

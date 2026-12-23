@@ -31,7 +31,7 @@ export default function About() {
             <section className="abs-hero" aria-label="About Jutem Global Resources">
                 <div className="abs-hero-inner">
                     <h1 className="abs-hero-headline">
-                        Solid Foundations.<br></br> Straightforward Service.
+                        The team behind the work.
                     </h1>
 
                     <div className="abs-hero-divider" aria-hidden="true" />
