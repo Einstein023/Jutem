@@ -31,7 +31,7 @@ const StyledWrapper = styled.div`
     display: flex;
     text-transform: uppercase;
     text-decoration: none;
-    transition: 0.3s background ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
     align-items: center;
     gap: 0.6em;
     font-weight: normal;
@@ -68,6 +68,7 @@ const StyledWrapper = styled.div`
 
   .cta-btn:hover {
     background-color: var(--hover-color);
+    color: var(--secondary-color);
   }
 
   .cta-btn:hover .arrow {

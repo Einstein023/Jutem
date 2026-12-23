@@ -5,6 +5,7 @@ import Home from "./components/Home/Home"
 import About from "./components/About/About"
 import Nav from "./components/Home/Nav"
 import EnquiryPage from "./components/EnquiryPage"
+import FloatingContact from "./components/FloatingContact"
 import { normalizeURL, updatePageSEO } from "./utils/seo"
 
 function App() {
@@ -134,6 +135,7 @@ function App() {
       ) : (
         <Home />
       )}
+      <FloatingContact />
     </div>
   )
 }
