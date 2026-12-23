@@ -49,7 +49,11 @@ export function updatePageSEO(currentPath) {
   if (typeof document === "undefined") return
 
   const cleanPath = !currentPath || currentPath === "" ? "/" : currentPath.replace(/\/+$/, "") || "/"
-  const seo = PAGE_METADATA[cleanPath] || PAGE_METADATA["/"]
+  const isNotFound = !PAGE_METADATA[cleanPath]
+  const seo = PAGE_METADATA[cleanPath] || {
+    title: "Page Not Found | JUTEM Global Resources",
+    description: "The page you are looking for could not be found.",
+  }
 
   // 1. Update Title
   document.title = seo.title
@@ -62,6 +66,16 @@ export function updatePageSEO(currentPath) {
     document.head.appendChild(metaDesc)
   }
   metaDesc.content = seo.description
+
+  let robotsMeta = document.querySelector('meta[name="robots"]')
+  if (!robotsMeta) {
+    robotsMeta = document.createElement("meta")
+    robotsMeta.name = "robots"
+    document.head.appendChild(robotsMeta)
+  }
+  robotsMeta.content = isNotFound
+    ? "noindex, nofollow"
+    : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 
   // 3. Update Canonical Tag
   const canonicalHref = `${SITE_URL}${cleanPath === "/" ? "" : cleanPath}`
