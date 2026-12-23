@@ -1,0 +1,126 @@
+.process {
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 5vw, 5rem) clamp(4rem, 8vw, 7rem);
+  background-color: var(--color-primary-100);
+  color: var(--color-gray-50);
+}
+
+.process__inner {
+  width: min(100%, 1320px);
+  margin-inline: auto;
+}
+
+.process__header {
+  width: min(42%, 32rem);
+  margin: 0 0 clamp(2rem, 4vw, 3rem) auto;
+}
+
+.process__header h2 {
+  margin: 0;
+  color: var(--color-primary-900);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.process__steps {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background-color: var(--color-primary-100);
+  list-style: none;
+}
+
+.process-step {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.75fr);
+  min-height: clamp(12rem, 19vw, 15rem);
+  background-color: var(--color-primary-200);
+}
+
+.process-step__number-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  border-right: 2px solid var(--color-primary-100);
+}
+
+.process-step__number {
+  display: block;
+  color: var(--color-primary-700);
+  font-family: var(--font-body);
+  font-size: clamp(6rem, 13vw, 10rem);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: -0.1em;
+  line-height: 0.82;
+  white-space: nowrap;
+}
+
+.process-step__content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+.process-step__copy {
+  width: min(100%, 28rem);
+}
+
+.process-step__copy h3 {
+  margin: 0 0 0.75rem;
+  color: var(--color-primary-900);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.04em;
+}
+
+.process-step__copy p {
+  max-width: 30rem;
+  margin: 0;
+  color: var(--color-gray-800);
+  font-size: clamp(0.875rem, 1.25vw, 1rem);
+  line-height: 1.65;
+}
+
+@media (max-width: 700px) {
+  .process__header {
+    width: 100%;
+    margin-bottom: 1.75rem;
+  }
+
+  .process-step {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.45fr);
+    min-height: 10.5rem;
+  }
+
+  .process-step__number {
+    font-size: clamp(4rem, 17vw, 6rem);
+  }
+
+  .process-step__content {
+    padding: 1.25rem 1rem;
+  }
+
+  .process-step__copy h3 {
+    font-size: clamp(1rem, 4.2vw, 1.35rem);
+  }
+
+  .process-step__copy p {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-step__number {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}

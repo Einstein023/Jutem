@@ -13,6 +13,7 @@
   margin: 4rem 0 0;
   background-color: var(--color-primary-100);
   padding-top: clamp(1.5rem, 4vh, 3rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
   scroll-margin-top: 0;
 }
 
