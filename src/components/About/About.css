@@ -114,6 +114,12 @@
   }
 }
 
+@media (max-width: 1023px) {
+  body:has(.abs) .company-name {
+    color: var(--color-primary-600, #224470);
+  }
+}
+
 body:has(.abs) .menu-toggle:not(.is-open) .menu-toggle-bar {
   background-color: var(--color-primary-800, #112239);
 }

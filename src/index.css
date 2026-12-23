@@ -178,7 +178,9 @@ button { cursor: pointer; }
 }
 
 .company-name {
-  display: none;
+  /* display: inline-block; */
+  width: min-content;
+  font-size: 1.1rem;
 }
 
 .logo-text {
