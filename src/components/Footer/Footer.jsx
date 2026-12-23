@@ -48,7 +48,7 @@ export default function Footer() {
                         <div className="foot-contact">
                             <h2>Get in touch</h2>
                             <p>Have a project in mind? Let's discuss the next steps.</p>
-                            <Button href="/contact" />
+                            <Button href="/contact" location="footer" />
                         </div>
                     </div>
                 </div>

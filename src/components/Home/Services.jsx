@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import posthog from "posthog-js"
 import "./services.css"
 
 const services = [
@@ -354,7 +355,11 @@ export default function Services() {
                     <div className="svc-detail" key={current.id} role="tabpanel">
                         <h3>{current.title}</h3>
                         <p>{current.intro}</p>
-                        <a className="svc-button" href="/contact">
+                        <a
+                            className="svc-button"
+                            href="/contact"
+                            onClick={() => posthog.capture("contact_cta_clicked", { location: "services", destination: "/contact", service: current.id })}
+                        >
                             Make an enquiry
                             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 {ARROW.map((d) => <path d={d} key={d} />)}

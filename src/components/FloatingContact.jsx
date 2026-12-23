@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Mail, MessageSquareText, Phone, X } from "lucide-react"
+import posthog from "posthog-js"
 import Button from "./Button"
 import "./FloatingContact.css"
 
@@ -43,16 +44,24 @@ export default function FloatingContact() {
 
         <p>Reach our team directly or send us your project details.</p>
 
-        <a className="floating-contact__option" href={`tel:${PHONE.replace(/\s+/g, "")}`}>
+        <a
+          className="floating-contact__option"
+          href={`tel:${PHONE.replace(/\s+/g, "")}`}
+          onClick={() => posthog.capture("contact_link_clicked", { method: "phone", location: "floating_contact" })}
+        >
           <Phone size={18} aria-hidden="true" />
           <span>{PHONE}</span>
         </a>
-        <a className="floating-contact__option" href={`mailto:${EMAIL}`}>
+        <a
+          className="floating-contact__option"
+          href={`mailto:${EMAIL}`}
+          onClick={() => posthog.capture("contact_link_clicked", { method: "email", location: "floating_contact" })}
+        >
           <Mail size={18} aria-hidden="true" />
           <span>{EMAIL}</span>
         </a>
         <div className="floating-contact__action">
-          <Button href="/contact" />
+          <Button href="/contact" location="floating_contact" />
         </div>
       </section>
 
@@ -62,7 +71,10 @@ export default function FloatingContact() {
         aria-label={isOpen ? "Close contact options" : "Open contact options"}
         aria-expanded={isOpen}
         aria-controls="floating-contact-panel"
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={() => {
+          posthog.capture("floating_contact_toggled", { action: isOpen ? "close" : "open" })
+          setIsOpen((open) => !open)
+        }}
       >
         {isOpen
           ? <X size={26} strokeWidth={2} aria-hidden="true" />

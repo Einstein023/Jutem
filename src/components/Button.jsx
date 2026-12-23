@@ -1,10 +1,15 @@
 import React from 'react';
 import styled from 'styled-components';
+import posthog from 'posthog-js';
 
-const Button = ({ href = "/contact" }) => {
+const Button = ({ href = "/contact", location }) => {
   return (
     <StyledWrapper>
-      <a href={href} className="cta-btn">
+      <a
+        href={href}
+        className="cta-btn"
+        onClick={() => posthog.capture('contact_cta_clicked', { location, destination: href })}
+      >
         Talk To Us
         <div className="arrow-wrapper">
           <div className="arrow" />
