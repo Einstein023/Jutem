@@ -1,4 +1,5 @@
 import About from "./About";
+import FeatureVideo from "./FeatureVideo";
 import ConstructionTapePitch from "./ConstructionTape";
 import Hero from "./Hero";
 import Services from "./Services";
@@ -11,6 +12,7 @@ export default function Home() {
             <main id="main-content">
                 <Hero />
                 <About />
+                <FeatureVideo />
                 <ConstructionTapePitch />
                 <Services />
                 <FAQ />

@@ -4,8 +4,21 @@ import Button from "../Button"
 export default function Nav() {
   // Drives the mobile menu and its open/close button state.
   const [menuOpen, setMenuOpen] = useState(false)
+  const [pathname, setPathname] = useState(() => window.location.pathname)
 
   const closeMenu = () => setMenuOpen(false)
+
+  useEffect(() => {
+    const updatePathname = () => setPathname(window.location.pathname)
+
+    window.addEventListener("popstate", updatePathname)
+    return () => window.removeEventListener("popstate", updatePathname)
+  }, [])
+
+  const isLightPage = pathname === "/about" || pathname === "/contact"
+  const logoSrc = isLightPage
+    ? "/jutem-icon-mark-dark.svg"
+    : "/jutem-icon-mark-light.svg"
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -44,7 +57,7 @@ export default function Nav() {
           <div className="logo">
             <a href="/" aria-label="JUTEM home">
               <span className="logo-text">
-                <img src="/logo.svg" alt="JUTEM Construction Logo" width="32" height="32" />
+                <img src={logoSrc} alt="JUTEM Construction Logo" width="32" height="32" />
                 <span className="company-name">JUTEM CONSTRUCTION</span>
               </span>
             </a>

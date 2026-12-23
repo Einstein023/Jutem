@@ -104,6 +104,10 @@
     color: var(--color-primary-800, #112239);
   }
 
+  body:has(.abs) .company-name {
+    color: var(--color-primary-600, #224470);
+  }
+
   body:has(.abs) .nav-links a:hover,
   body:has(.abs) .nav-links a:focus-visible {
     color: var(--color-primary-500, #2b558c);

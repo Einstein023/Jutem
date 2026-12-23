@@ -173,6 +173,8 @@ button { cursor: pointer; }
   height: 32px;
   margin-right: 8px;
   flex-shrink: 0;
+  object-fit: contain;
+  transform: translateY(-1px);
 }
 
 .company-name {
@@ -182,7 +184,9 @@ button { cursor: pointer; }
 .logo-text {
   display: flex;
   align-items: center;
+  justify-content: center;
   font-family: abril-fatface, var(--font-heading);
+  line-height: 1;
 }
 
 .nav-links {

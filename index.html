@@ -114,10 +114,24 @@
       }
 
       .curtain-logo img {
-        width: 6rem;
-        height: 6rem;
+        width: 12rem;
+        height: 12rem;
         /* filter: drop-shadow(0 8px 24px rgba(43, 85, 140, 0.45));
         animation: curtainPulse 2s ease-in-out infinite alternate; */
+      }
+
+      @media (max-width: 700px) {
+        .curtain-logo img {
+          width: 7.5rem;
+          height: 7.5rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .curtain-logo img {
+          width: 6rem;
+          height: 6rem;
+        }
       }
 
       @keyframes curtainPulse {
@@ -305,7 +319,7 @@
     <div id="initial-curtain" class="initial-curtain" aria-hidden="true">
       <div class="curtain-inner">
         <div class="curtain-logo">
-          <img src="/logo.svg" alt="" width="68" height="68" />
+          <img src="/jutem-icon-mark-light.svg" alt="" width="124" height="124" />
           <!-- <span class="curtain-brand-name">Jutem</span>
           <span class="curtain-tagline">Construction &amp; Civil Engineering</span> -->
         </div>

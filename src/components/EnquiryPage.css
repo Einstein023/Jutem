@@ -22,6 +22,10 @@
     color: var(--panel-deep, var(--color-primary-800, #112239));
   }
 
+  body:has(.contact) .company-name {
+    color: var(--color-primary-600, #224470);
+  }
+
   body:has(.contact) .nav-links a:hover,
   body:has(.contact) .nav-links a:focus-visible {
     color: var(--panel-brand, var(--color-primary-500, #2b558c));
