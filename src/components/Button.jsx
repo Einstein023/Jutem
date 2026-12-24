@@ -1,11 +1,11 @@
 import React from 'react';
 import styled from 'styled-components';
 
-const Button = ({ href = "/contact" }) => {
+const Button = ({ href = "/contact", label = "Talk To Us", ariaLabel }) => {
   return (
     <StyledWrapper>
-      <a href={href} className="cta-btn">
-        Talk To Us
+      <a href={href} className="cta-btn" aria-label={ariaLabel}>
+        {label}
         <div className="arrow-wrapper">
           <div className="arrow" />
         </div>
@@ -15,6 +15,8 @@ const Button = ({ href = "/contact" }) => {
 }
 
 const StyledWrapper = styled.div`
+  display: inline-flex;
+
   .cta-btn {
     --primary-color: #2b558c;
     --secondary-color: #f0f4f9;

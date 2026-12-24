@@ -1,4 +1,5 @@
 import Footer from "../Footer/Footer"
+import Button from "../Button"
 import BlockBuild from "./BlockBuild"
 import "./About.css"
 
@@ -48,7 +49,7 @@ export default function About() {
                                 Through meticulous planning and hands-on execution, we collaborate closely to bring ideas and blueprints into reality. Every project reflects our commitment to creating spaces that are not only visually striking but structurally sound.
                             </p>
                             <p className="abs-hero-lead">
-                                At Jutem, we don’t just build structures—we craft enduring spaces.
+                                At Jutem, we don’t just build structures. We craft enduring spaces.
                             </p>
                         </div>
                     </div>
@@ -123,17 +124,24 @@ export default function About() {
             </section>
 
             {/* SECTION 4: Closing CTA */}
-            {/* <section className="abs-closing">
+            <section className="abs-closing" aria-labelledby="abs-closing-title">
                 <div className="abs-closing-inner">
-                    <div>
-                        <h2>Have a project in mind?</h2>
-                        <p>Talk to us and let's build something that lasts.</p>
+                    <div className="abs-closing-copy">
+                        {/* <p className="abs-closing-kicker">Your next chapter</p> */}
+                        <h2 id="abs-closing-title">A new place to call yours.</h2>
+                        <p className="abs-closing-description">
+                            Start with an idea. We’ll bring the planning, craft and care to build it with you.
+                        </p>
+                        <Button href="/contact" label="Start a project" ariaLabel="Start a project with Jutem" />
                     </div>
-                    <a className="abs-button" href="/contact">
-                        Make an enquiry <Icon name="arrow" size={15} />
-                    </a>
+                    <div className="abs-closing-visual">
+                        <img
+                            src="/slideshow-image/hero-bg5.webp"
+                            alt="Modern building under construction"
+                        />
+                    </div>
                 </div>
-            </section> */}
+            </section>
 
             </main>
             <Footer />
