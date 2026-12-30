@@ -7,6 +7,8 @@ A modern, responsive marketing site for JUTEM Global Resources, a Nigerian build
 - **Home page** with a full-bleed hero section, company introduction, and layered construction imagery.
 - **Animated image-trail hero effect** using GSAP for a dynamic pointer-driven motion experience.
 - **Services showcase** on the home page with a multi-slide carousel and custom scroll cursor.
+- **Project questions FAQ** with expandable answers and responsive layouts.
+- **FAQ and footer sections** with responsive vertical spacing; the footer uses a frosted-glass container, site links, and privacy settings.
 - **About section** featuring company background, service categories, and leadership profile.
 - **Responsive navigation** with a mobile menu, `Escape` dismissal, and scroll locking while the menu is open.
 - **Lenis-powered smooth scrolling** with automatic fallback when reduced motion is enabled.
@@ -76,7 +78,7 @@ Then open the network URL shown in the terminal from another device on the same 
 
 | URL | Current content |
 | --- | --- |
-| `/` | Home page with hero, About summary, and service carousel |
+| `/` | Home page with hero, company introduction, services, project process, FAQ, and footer |
 | `/about` | About page with company profile and values |
 | `/contact` | Enquiry form that opens a prefilled email draft |
 
@@ -87,46 +89,30 @@ The navigation includes a Services link in the header, but the site currently re
 ```text
 .
 ├── public/
-│   ├── hero-bg7.webp
-│   ├── logo.svg
-│   ├── md-julius-airhia.jpg
-│   ├── slider-assets/
-│   │   ├── Civil-Work.webp
-│   │   ├── Construction.webp
-│   │   ├── Interior-Finishing-Video.mp4
-│   │   └── Renovation-Video.mp4
-│   ├── slideshow-image/
-│   └── trail-images/
+│   └── Brand, construction, and service media assets
 ├── src/
 │   ├── components/
-│   │   ├── About.css
-│   │   ├── About.jsx
-│   │   ├── Button.jsx
-│   │   ├── EnquiryPage.css
-│   │   ├── EnquiryPage.jsx
 │   │   ├── Home/
-│   │   │   ├── About.css
-│   │   │   ├── About.jsx
-│   │   │   ├── ConstructionTape.css
-│   │   │   ├── ConstructionTape.jsx
-│   │   │   ├── Hero.jsx
+│   │   │   ├── FAQ.jsx
+│   │   │   ├── faq.css
 │   │   │   ├── Home.jsx
-│   │   │   ├── ImageTrail.css
-│   │   │   ├── ImageTrail.jsx
 │   │   │   ├── Nav.jsx
-│   │   │   ├── Services.jsx
-│   │   │   └── services.css
-│   │   └── ...
+│   │   │   └── ...
+│   │   ├── Footer/
+│   │   │   ├── Footer.jsx
+│   │   │   └── footer.css
+│   │   ├── About/
+│   │   ├── EnquiryPage.jsx
+│   │   └── PrivacyConsent.jsx
 │   ├── App.jsx
 │   ├── index.css
 │   ├── main.jsx
-│   └── assets/
 ├── components.json
 ├── index.html
 ├── package.json
 ├── README.md
 ├── vite.config.js
-└── public/
+└── ...
 ```
 
 ### Main components
@@ -136,13 +122,15 @@ The navigation includes a Services link in the header, but the site currently re
 - `Hero.jsx` renders the home-page hero and configures the animated image trail.
 - `ImageTrail.jsx` manages pointer and touch movement and animates trail images with GSAP.
 - `Services.jsx` contains the slide-based services showcase and custom wheel/touch navigation.
+- `FAQ.jsx` renders the expandable project questions section.
 - `About.jsx` contains the company overview, values, and leadership profile.
 - `ConstructionTape.jsx` renders the repeating JUTEM brand treatment used below the page content.
 - `EnquiryPage.jsx` renders the contact/request form experience.
+- `Footer.jsx` renders the site footer, including its frosted-glass container and privacy settings link.
 
 ## Assets and external resources
 
-Brand, hero, and service media assets are stored in `public/`. The current hero image, service media, and profile image are served from that folder, while the site styling imports Montserrat, Nunito, and Abril Fatface from Google Fonts.
+Brand, hero, and service media assets are stored in `public/`. The site imports Montserrat and Syne from Google Fonts in `src/index.css`.
 
 If the project needs to run without external internet access, replace any external font URLs and image references with locally hosted assets.
 
