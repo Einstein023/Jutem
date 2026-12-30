@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import Lenis from "lenis"
 import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Home from "./components/Home/Home"
 import About from "./components/About/About"
 import Nav from "./components/Home/Nav"
@@ -10,6 +11,8 @@ import FloatingContact from "./components/FloatingContact"
 import PrivacyConsent from "./components/PrivacyConsent"
 import { normalizeURL, updatePageSEO } from "./utils/seo"
 import { capturePageview } from "./utils/posthog"
+
+gsap.registerPlugin(ScrollTrigger)
 
 function App() {
   const [path, setPath] = useState(() => {
@@ -90,6 +93,7 @@ function App() {
         animationFrame = undefined
       }
 
+      lenis?.off("scroll", ScrollTrigger.update)
       lenis?.destroy()
       lenis = undefined
     }
@@ -102,6 +106,7 @@ function App() {
         smoothWheel: true,
         wheelMultiplier: 0.85,
       })
+      lenis.on("scroll", ScrollTrigger.update)
 
       const animate = (time) => {
         lenis.raf(time)

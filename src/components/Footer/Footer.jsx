@@ -21,6 +21,9 @@ export default function Footer() {
 
     return (
         <footer className="foot">
+            <div className="foot-background" aria-hidden="true">
+                <img data-about-transition-image src="/jutemglobal_38d71cbf_3.jpg" alt="" />
+            </div>
             <div className="foot-inner">
                 <div className="foot-top">
                     <div className="foot-intro">

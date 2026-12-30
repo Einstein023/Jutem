@@ -221,6 +221,7 @@ body:has(.abs) .menu-toggle:not(.is-open) .menu-toggle-bar {
   margin-top: clamp(3rem, 7vh, 5.5rem);
   border-radius: 4px;
   overflow: hidden;
+  position: relative;
   background-color: var(--color-primary-100, #d9e4f1);
 }
 
@@ -229,6 +230,7 @@ body:has(.abs) .menu-toggle:not(.is-open) .menu-toggle-bar {
   height: 100%;
   object-fit: cover;
   display: block;
+  transform: scale(1.12);
 }
 
 /* ---------- Who we are (light blue, same as the homepage background) ---------- */
@@ -476,6 +478,7 @@ body:has(.abs) .menu-toggle:not(.is-open) .menu-toggle-bar {
   object-position: center;
   display: block;
   filter: saturate(0.78) contrast(1.04);
+  transform: scale(1.12);
 }
 
 .abs-closing-visual::after {

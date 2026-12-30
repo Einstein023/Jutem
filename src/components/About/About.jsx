@@ -1,6 +1,7 @@
 import Footer from "../Footer/Footer"
 import Button from "../Button"
 import BlockBuild from "./BlockBuild"
+import AboutSectionTransitions from "./AboutSectionTransitions"
 import "./About.css"
 
 /* ==========================================================================
@@ -27,6 +28,7 @@ const values = [
 export default function About() {
     return (
         <>
+            <AboutSectionTransitions />
             <main id="main-content" className="abs">
                 {/* SECTION 1: Editorial Top Intro matching reference layout */}
             <section className="abs-hero" aria-label="About Jutem Global Resources">
@@ -57,6 +59,7 @@ export default function About() {
                     <div className="abs-hero-banner">
                         <img
                             className="abs-hero-banner-img"
+                            data-about-transition-image
                             src="/about/site-hero.webp"
                             alt="Jutem modern construction site"
                         />
@@ -136,6 +139,7 @@ export default function About() {
                     </div>
                     <div className="abs-closing-visual">
                         <img
+                            data-about-transition-image
                             src="/slideshow-image/hero-bg5.webp"
                             alt="Modern building under construction"
                         />
