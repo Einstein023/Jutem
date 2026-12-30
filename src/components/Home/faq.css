@@ -1,6 +1,9 @@
 .faq {
   margin: 6rem 0 0;
-  padding: clamp(5rem, 7vw, 7rem) clamp(1.25rem, 5vw, 4rem);
+  padding:
+    clamp(5rem, 7vw, 7rem)
+    clamp(1.25rem, 5vw, 4rem)
+    clamp(6rem, 8vw, 8rem);
   background: var(--color-primary-100);
   border-top: 1px solid var(--color-primary-400);
   scroll-margin-top: 1rem;
